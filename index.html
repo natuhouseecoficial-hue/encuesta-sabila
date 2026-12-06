@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESTUDIO DE MERCADO // Sábila y Horchata</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #f4f7f4;
+      --bg-gradient-end: #e2ebe2;
+      --card-bg: #ffffff;
+      --brand-primary: #2d5a27;
+      --brand-accent: #486b43;
+      --brand-light: #f0f5ef;
+      --green-active: #22c55e;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #d1d5db;
+      --error: #e11d48;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 15px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 35px 30px;
+      box-shadow: 0 10px 25px rgba(45, 90, 39, 0.08);
+      border: 1px solid rgba(45, 90, 39, 0.1);
+      animation: cardIn 0.7s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(24px) scale(.98); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .header-title { text-align: center; margin-bottom: 22px; }
+    .header-title h2 { color: var(--brand-primary); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .header-title p { color: var(--text-muted); font-size: 13px; }
+
+    /* Barra de progreso */
+    .progress-wrap { margin-bottom: 26px; }
+    .progress-bar {
+      height: 6px; width: 100%; background: var(--brand-light);
+      border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand-accent), var(--green-active));
+      transition: width 0.5s ease;
+    }
+    .progress-text { font-size: 12px; color: var(--text-muted); text-align: right; margin-top: 6px; }
+
+    .field-block, .question-block {
+      margin-bottom: 22px;
+      opacity: 0; transform: translateY(12px);
+      animation: fieldIn 0.5s ease forwards;
+    }
+    .field-block:nth-child(1) { animation-delay: .10s; }
+    .question-block:nth-of-type(1) { animation-delay: .15s; }
+    .question-block:nth-of-type(2) { animation-delay: .22s; }
+    .question-block:nth-of-type(3) { animation-delay: .29s; }
+    .question-block:nth-of-type(4) { animation-delay: .36s; }
+    .question-block:nth-of-type(5) { animation-delay: .43s; }
+    .question-block:nth-of-type(6) { animation-delay: .50s; }
+    .question-block:nth-of-type(7) { animation-delay: .57s; }
+    .question-block:nth-of-type(8) { animation-delay: .64s; }
+
+    @keyframes fieldIn {
+      to { opacity: 1; transform: none; }
+    }
+
+    label.field-title { font-size: 13.5px; font-weight: 600; color: var(--brand-primary); display: block; margin-bottom: 10px; }
+
+    input[type="text"], input[type="number"], input[type="tel"], textarea {
+      font-family: inherit; font-size: 14px; width: 100%; padding: 12px 16px;
+      background-color: var(--brand-light); color: var(--text-main);
+      border: 1.5px solid var(--border-color); border-radius: var(--radius-md); outline: none;
+      transition: border-color .2s, box-shadow .2s, background-color .2s;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 4px rgba(72, 107, 67, 0.15);
+      background-color: #fff;
+    }
+    input.invalid, textarea.invalid { border-color: var(--error); animation: shake .35s; }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    .word-counter { font-size: 12px; color: var(--text-muted); text-align: right; margin-top: 6px; }
+    .word-counter.limit-exceeded { color: var(--error); font-weight: 600; }
+
+    /* Opciones de radio */
+    .toggle-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .toggle-option {
+      flex: 1; min-width: 100px; display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border: 1.5px solid var(--border-color); border-radius: var(--radius-md);
+      background-color: #ffffff; cursor: pointer; user-select: none;
+      transition: transform .18s ease, border-color .2s, background-color .2s, box-shadow .2s;
+    }
+    .toggle-option:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(45,90,39,.08); }
+    .toggle-option input[type="radio"] { display: none; }
+    .toggle-option span.label-text { font-size: 13px; font-weight: 600; }
+
+    .circle-indicator {
+      width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border-color);
+      flex-shrink: 0; transition: background-color .2s, border-color .2s, transform .2s;
+    }
+
+    .toggle-option.active, .checkbox-card.active {
+      border-color: var(--green-active); background-color: var(--brand-light);
+    }
+    .toggle-option.active .circle-indicator, .checkbox-card.active .circle-indicator {
+      border-color: var(--green-active); background-color: var(--green-active);
+      animation: pop .3s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(.6); }
+      60% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* Checkboxes */
+    .checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+    .checkbox-card {
+      display: flex; align-items: center; justify-content: space-between; padding: 12px 16px;
+      border: 1.5px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer; user-select: none;
+      transition: transform .18s ease, border-color .2s, background-color .2s, box-shadow .2s;
+    }
+    .checkbox-card:hover { transform: translateX(3px); box-shadow: 0 4px 10px rgba(45,90,39,.08); }
+    .checkbox-card input[type="checkbox"] { display: none; }
+    .checkbox-card span.label-text { font-size: 13px; font-weight: 500; }
+
+    .group-error { color: var(--error); font-size: 12px; margin-top: 8px; font-weight: 600; display: none; }
+    .group-error.show { display: block; animation: fadeIn .3s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Botón */
+    button.submit-btn {
+      width: 100%; padding: 15px; margin-top: 15px; background-color: var(--brand-primary);
+      color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 600;
+      border: none; border-radius: var(--radius-md); cursor: pointer;
+      position: relative; overflow: hidden;
+      transition: transform .15s ease, box-shadow .2s, background-color .2s;
+    }
+    button.submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(45,90,39,.25); }
+    button.submit-btn:active:not(:disabled) { transform: translateY(0); }
+    button.submit-btn:disabled { opacity: .8; cursor: wait; }
+    button.submit-btn.loading::after {
+      content: ""; position: absolute; top: 50%; right: 18px; width: 16px; height: 16px;
+      margin-top: -8px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
+      border-radius: 50%; animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Mensaje de éxito */
+    #statusMessage {
+      margin-top: 18px; padding: 22px 14px; text-align: center; font-size: 14px; font-weight: 600;
+      color: var(--brand-primary); border-radius: var(--radius-md); background-color: var(--brand-light);
+      border: 1px solid var(--brand-accent);
+      animation: fadeUp .6s ease both;
+    }
+    #statusMessage .check {
+      width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 50%;
+      background: var(--green-active); color: #fff; font-size: 30px; line-height: 54px;
+      animation: pop .5s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .hidden { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <div class="header-title">
+      <h2>CUÉNTANOS TU OPINIÓN</h2>
+      <p>Estudio de preferencias e ingredientes naturales</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0 / 11 respondidas</div>
+    </div>
+
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) { showSuccessMessage(); }"></iframe>
+
+    <form id="trackerForm" target="hidden_iframe" method="POST">
+
+      <div class="field-block">
+        <label class="field-title" for="nombre">Nombre Completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Martínez" required>
+      </div>
+
+      <div class="field-block">
+        <label class="field-title" for="edad">Edad</label>
+        <input type="number" id="edad" name="edad" placeholder="Ej. 24" min="1" max="120" required>
+      </div>
+
+      <div class="field-block">
+        <label class="field-title" for="telefono">Número Telefónico</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="Ej. +593 99 123 4567" required>
+      </div>
+
+      <!-- Pregunta 1 -->
+      <div class="question-block">
+        <label class="field-title">1. ¿Usted comparte un estilo de vida vegano?</label>
+        <div class="toggle-group">
+          <label class="toggle-option">
+            <span class="label-text">SÍ</span>
+            <input type="radio" name="p1" value="SI" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="toggle-option">
+            <span class="label-text">NO</span>
+            <input type="radio" name="p1" value="NO" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Pregunta 2 -->
+      <div class="question-block">
+        <label class="field-title">2. ¿Usted consume agua de sábila diariamente?</label>
+        <div class="toggle-group">
+          <label class="toggle-option">
+            <span class="label-text">SÍ</span>
+            <input type="radio" name="p2" value="SI" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="toggle-option">
+            <span class="label-text">NO</span>
+            <input type="radio" name="p2" value="NO" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="toggle-option">
+            <span class="label-text">DE VEZ EN CUANDO</span>
+            <input type="radio" name="p2" value="DE VEZ EN CUANDO" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Pregunta 3 -->
+      <div class="question-block">
+        <label class="field-title">3. ¿Usted prefiere el producto por la horchata o por la sábila?</label>
+        <div class="toggle-group">
+          <label class="toggle-option">
+            <span class="label-text">HORCHATA</span>
+            <input type="radio" name="p3" value="HORCHATA" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="toggle-option">
+            <span class="label-text">SÁBILA</span>
+            <input type="radio" name="p3" value="SÁBILA" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="toggle-option">
+            <span class="label-text">AMBOS</span>
+            <input type="radio" name="p3" value="AMBOS" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Pregunta 4 -->
+      <div class="question-block" data-group="p4_opcion">
+        <label class="field-title">4. ¿Cuál de estos factores te resulta más atractivo del producto? (Selección múltiple)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">1. Que sus ingredientes sean de origen natural</span>
+            <input type="checkbox" name="p4_opcion" value="Ingredientes naturales">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">2. Comodidad al prepararlo y facilidad para transportarlo</span>
+            <input type="checkbox" name="p4_opcion" value="Comodidad y transporte">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">3. Su aspecto higiénico y registro sanitario</span>
+            <input type="checkbox" name="p4_opcion" value="Higiene y registro sanitario">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">4. El precio</span>
+            <input type="checkbox" name="p4_opcion" value="Precio">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">5. Su sabor</span>
+            <input type="checkbox" name="p4_opcion" value="Sabor">
+            <div class="circle-indicator"></div>
+          </label>
+        </div>
+        <div class="group-error" id="err_p4">Selecciona al menos una opción.</div>
+      </div>
+      <input type="hidden" name="p4" id="p4_hidden">
+
+      <!-- Pregunta 5 -->
+      <div class="question-block">
+        <label class="field-title">5. ¿Le gustaría consumirlo frío o caliente?</label>
+        <div class="toggle-group">
+          <label class="toggle-option">
+            <span class="label-text">FRÍO</span>
+            <input type="radio" name="p5" value="FRIO" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="toggle-option">
+            <span class="label-text">CALIENTE</span>
+            <input type="radio" name="p5" value="CALIENTE" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="toggle-option">
+            <span class="label-text">AMBOS</span>
+            <input type="radio" name="p5" value="AMBOS" required onclick="updateRadioState(this)">
+            <div class="circle-indicator"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Pregunta 6 -->
+      <div class="question-block" data-group="p6_opcion">
+        <label class="field-title">6. ¿Dónde le gustaría consumir el producto? (Selección múltiple)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">GIMNASIO</span>
+            <input type="checkbox" name="p6_opcion" value="GIMNASIO">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">TRABAJO</span>
+            <input type="checkbox" name="p6_opcion" value="TRABAJO">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">CASA</span>
+            <input type="checkbox" name="p6_opcion" value="CASA">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">TIENDA NATURISTA</span>
+            <input type="checkbox" name="p6_opcion" value="TIENDA NATURISTA">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">RESTAURANTE</span>
+            <input type="checkbox" name="p6_opcion" value="RESTAURANTE">
+            <div class="circle-indicator"></div>
+          </label>
+        </div>
+        <div class="group-error" id="err_p6">Selecciona al menos una opción.</div>
+      </div>
+      <input type="hidden" name="p6" id="p6_hidden">
+
+      <!-- Pregunta 7 -->
+      <div class="question-block" data-group="p7_opcion">
+        <label class="field-title">7. ¿Cómo te gustaría adquirir el producto? (Selección múltiple)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">Comprar en farmacia</span>
+            <input type="checkbox" name="p7_opcion" value="Comprar en farmacia">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">Comprar en supermercado</span>
+            <input type="checkbox" name="p7_opcion" value="Comprar en supermercado">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">Comprar en centro naturista</span>
+            <input type="checkbox" name="p7_opcion" value="Comprar en centro naturista">
+            <div class="circle-indicator"></div>
+          </label>
+          <label class="checkbox-card" onclick="toggleCheckbox(this)">
+            <span class="label-text">Comprar en línea</span>
+            <input type="checkbox" name="p7_opcion" value="Comprar en linea">
+            <div class="circle-indicator"></div>
+          </label>
+        </div>
+        <div class="group-error" id="err_p7">Selecciona al menos una opción.</div>
+      </div>
+      <input type="hidden" name="p7" id="p7_hidden">
+
+      <!-- Pregunta 8 -->
+      <div class="question-block">
+        <label class="field-title" for="p8">8. ¿Qué mejorarías del producto? (Recomendaciones)</label>
+        <textarea id="p8" name="p8" placeholder="Escribe tu recomendación u observación..." required oninput="validateWordLimit(this)"></textarea>
+        <div id="p8_counter" class="word-counter">Palabras: 0 / 30</div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Enviar Evaluación</button>
+    </form>
+
+    <div id="statusMessage" class="hidden"></div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1jv2hCpX9w7LrWTaU_fBJgfUJOLxE1LvvoEhoaQ9qiDtd7-SV8945rkpu-6aIK6LyKA/exec";
+    const MAX_WORDS = 30;
+
+    let submitted = false;
+    const form = document.getElementById('trackerForm');
+    form.action = GOOGLE_SCRIPT_URL;
+
+    function updateRadioState(input) {
+      document.querySelectorAll(`input[name="${input.name}"]`).forEach(opt => {
+        opt.closest('.toggle-option').classList.remove('active');
+      });
+      input.closest('.toggle-option').classList.add('active');
+      updateProgress();
+    }
+
+    function toggleCheckbox(card) {
+      // El clic en la etiqueta ya cambia el checkbox nativo; leemos el estado después.
+      setTimeout(() => {
+        const checkbox = card.querySelector('input[type="checkbox"]');
+        card.classList.toggle('active', checkbox.checked);
+        const group = card.closest('.question-block');
+        if (group) group.querySelector('.group-error').classList.remove('show');
+        updateProgress();
+      }, 10);
+    }
+
+    // Cuenta ~ preguntas respondidas: 3 datos + 8 preguntas = 11
+    function updateProgress() {
+      let done = 0;
+      ['nombre', 'edad', 'telefono', 'p8'].forEach(id => {
+        if (document.getElementById(id).value.trim()) done++;
+      });
+      ['p1', 'p2', 'p3', 'p5'].forEach(name => {
+        if (document.querySelector(`input[name="${name}"]:checked`)) done++;
+      });
+      ['p4_opcion', 'p6_opcion', 'p7_opcion'].forEach(name => {
+        if (document.querySelector(`input[name="${name}"]:checked`)) done++;
+      });
+      const total = 11;
+      document.getElementById('progressFill').style.width = (done / total * 100) + '%';
+      document.getElementById('progressText').innerText = `${done} / ${total} respondidas`;
+    }
+
+    function countWords(text) {
+      return text.trim().split(/\s+/).filter(w => w.length > 0).length;
+    }
+
+    function validateWordLimit(textarea) {
+      // Solo recortamos si se pasa del límite; así el espacio al escribir no se pierde.
+      const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0);
+      if (words.length > MAX_WORDS) {
+        textarea.value = words.slice(0, MAX_WORDS).join(' ');
+      }
+      const count = countWords(textarea.value);
+      const counter = document.getElementById('p8_counter');
+      counter.innerText = `Palabras: ${count} / ${MAX_WORDS}`;
+      counter.classList.toggle('limit-exceeded', count >= MAX_WORDS);
+      updateProgress();
+    }
+
+    document.querySelectorAll('input[type="text"], input[type="number"], input[type="tel"]')
+      .forEach(input => input.addEventListener('input', updateProgress));
+
+    function markInvalid(el) {
+      el.classList.remove('invalid');
+      void el.offsetWidth; // reinicia la animación
+      el.classList.add('invalid');
+      setTimeout(() => el.classList.remove('invalid'), 600);
+    }
+
+    form.addEventListener('submit', function(e) {
+      // Validar grupos de selección múltiple
+      const groups = [
+        { name: 'p4_opcion', hidden: 'p4_hidden', err: 'err_p4' },
+        { name: 'p6_opcion', hidden: 'p6_hidden', err: 'err_p6' },
+        { name: 'p7_opcion', hidden: 'p7_hidden', err: 'err_p7' }
+      ];
+
+      for (const g of groups) {
+        const checked = document.querySelectorAll(`input[name="${g.name}"]:checked`);
+        if (checked.length === 0) {
+          e.preventDefault();
+          const errEl = document.getElementById(g.err);
+          errEl.classList.add('show');
+          errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        document.getElementById(g.hidden).value = Array.from(checked).map(cb => cb.value).join(', ');
+      }
+
+      // Validar palabras mínimas en la recomendación
+      const p8 = document.getElementById('p8');
+      if (countWords(p8.value) === 0) {
+        e.preventDefault();
+        markInvalid(p8);
+        p8.focus();
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.classList.add('loading');
+      btn.innerText = "Enviando respuestas...";
+      submitted = true;
+    });
+
+    function showSuccessMessage() {
+      const status = document.getElementById('statusMessage');
+      const btn = document.getElementById('submitBtn');
+      status.innerHTML = '<div class="check">✓</div>¡Muchas gracias! Evaluación enviada con éxito.';
+      status.classList.remove('hidden');
+      form.reset();
+      document.querySelectorAll('.active').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.group-error.show').forEach(el => el.classList.remove('show'));
+      document.getElementById('p8_counter').innerText = `Palabras: 0 / ${MAX_WORDS}`;
+      document.getElementById('p8_counter').classList.remove('limit-exceeded');
+      updateProgress();
+      btn.disabled = false;
+      btn.classList.remove('loading');
+      btn.innerText = "Enviar Evaluación";
+      submitted = false;
+      status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    updateProgress();
+  </script>
+
+</body>
+</html>
