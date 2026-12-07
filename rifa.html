@@ -3,122 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f4a28">
 <title>Rifa Vitalidad 2026 de fin de año</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <style>
 :root {
---bg-gradient-start: #f4f7f4;
---bg-gradient-end: #e2ebe2;
---card-bg: #ffffff;
---brand-primary: #2d5a27;
---brand-accent: #486b43;
---brand-light: #f0f5ef;
---green-active: #22c55e;
---text-main: #1f2937;
---text-muted: #6b7280;
---border-color: #d1d5db;
---error: #e11d48;
---ticket-red: #d90429;
---radius-lg: 16px;
---radius-md: 10px;
+--red: #c1121f;
+--red-deep: #8d0b17;
+--red-glow: #ff4d5e;
+--green: #165b33;
+--green-mid: #1f7a45;
+--green-light: #2e9a5a;
+--gold: #f2c14e;
+--gold-deep: #c9962b;
+--paper: #fffaf0;
+--ticket: #fffdf7;
+--text-main: #2a2118;
+--text-muted: #7a6a55;
+--border-color: #e3d6bd;
+--error: #d6204a;
+--radius-lg: 18px;
+--radius-md: 12px;
+--display: 'Mountains of Christmas', 'Georgia', 'Times New Roman', serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
 font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+background:
+radial-gradient(1200px 600px at 50% -10%, #1e7a46 0%, rgba(30,122,70,0) 60%),
+radial-gradient(900px 500px at 100% 100%, #7a0f1b 0%, rgba(122,15,27,0) 55%),
+linear-gradient(160deg, #0c3b21 0%, #0a2f1b 55%, #3a0a12 100%);
 background-attachment: fixed;
 color: var(--text-main);
 min-height: 100vh;
 display: flex;
 justify-content: center;
 align-items: flex-start;
-padding: 30px 15px;
+padding: 34px 14px 50px;
 }
 
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
+#confetti i { position: absolute; border-radius: 2px; will-change: transform, opacity; }
+
 .app-container {
+position: relative; z-index: 1;
 width: 100%;
-max-width: 600px;
-background: var(--card-bg);
+max-width: 620px;
+background:
+radial-gradient(circle at 12px 12px, rgba(193,18,31,.05) 2px, transparent 3px) 0 0 / 28px 28px,
+var(--paper);
 border-radius: var(--radius-lg);
-padding: 35px 30px;
-box-shadow: 0 10px 25px rgba(45, 90, 39, 0.08);
-border: 1px solid rgba(45, 90, 39, 0.1);
-animation: cardIn 0.7s cubic-bezier(.2,.7,.2,1) both;
+padding: 62px 30px 34px;
+box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 0 0 3px var(--gold), 0 0 0 7px rgba(242,193,78,.25);
+animation: cardIn 0.8s cubic-bezier(.2,.7,.2,1) both;
 }
 
 @keyframes cardIn {
-from { opacity: 0; transform: translateY(24px) scale(.98); }
+from { opacity: 0; transform: translateY(26px) scale(.97); }
 to { opacity: 1; transform: none; }
 }
 
-.header-title { text-align: center; margin-bottom: 22px; }
-.header-title h2 { color: var(--brand-primary); font-size: 22px; font-weight: 700; line-height: 1.3; }
+/* ---------- Guirnalda de bombillos ---------- */
+.garland { position: relative; width: 100%; pointer-events: none; }
+.garland .wire { position: absolute; left: 0; top: 0; width: 100%; height: 28px; overflow: visible; }
+.garland .bulb {
+position: absolute; width: 10px; height: 15px; margin-left: -5px;
+background: var(--c); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+box-shadow: 0 0 9px 2px var(--c);
+animation: twinkle 1.8s ease-in-out infinite;
+}
+.garland .bulb::before {
+content: ""; position: absolute; left: 50%; top: -4px; width: 6px; height: 5px; margin-left: -3px;
+background: #3a3a3a; border-radius: 1px 1px 0 0;
+}
+@keyframes twinkle {
+0%, 100% { opacity: 1; filter: brightness(1.25); }
+50% { opacity: .42; filter: brightness(.75); box-shadow: 0 0 3px 0 var(--c); }
+}
+.card-garland { position: absolute; left: 14px; right: 14px; top: 0; height: 46px; }
 
-/* Barra de progreso */
-.progress-wrap { margin-bottom: 26px; }
+/* ---------- Título ---------- */
+.header-title {
+display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px;
+}
+.header-title h2 {
+font-family: var(--display); color: var(--red); font-size: clamp(22px, 5.6vw, 32px);
+font-weight: 700; line-height: 1.12; text-align: center; letter-spacing: .5px;
+text-shadow: 0 2px 0 rgba(242,193,78,.55);
+}
+.header-title svg { width: 38px; height: 48px; flex: 0 0 auto; animation: sway 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
+.header-title svg:last-child { animation-delay: -1.7s; }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* ---------- Barra de progreso (bastón navideño) ---------- */
+.progress-wrap { margin-bottom: 22px; }
 .progress-bar {
-height: 6px; width: 100%; background: var(--brand-light);
+height: 12px; width: 100%; background: #fff; border: 1.5px solid var(--border-color);
 border-radius: 999px; overflow: hidden;
 }
 .progress-fill {
 height: 100%; width: 0%; border-radius: 999px;
-background: linear-gradient(90deg, var(--brand-accent), var(--green-active));
-transition: width 0.5s ease;
+background: repeating-linear-gradient(45deg, var(--red) 0 8px, #ffffff 8px 16px);
+background-size: 22.63px 22.63px;
+transition: width 0.55s cubic-bezier(.3,1.2,.5,1);
+animation: stripes 1s linear infinite;
 }
-.progress-text { font-size: 12px; color: var(--text-muted); text-align: right; margin-top: 6px; }
+@keyframes stripes { to { background-position: 22.63px 0; } }
+.progress-text { font-size: 12px; color: var(--text-muted); text-align: right; margin-top: 6px; font-weight: 600; }
 
+/* ---------- Boleto guía ---------- */
+.caption-row { display: flex; justify-content: center; margin-bottom: 12px; }
+.pill {
+display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: .4px;
+padding: 6px 14px; border-radius: 999px; background: var(--gold); color: var(--red-deep);
+box-shadow: 0 3px 0 var(--gold-deep); transition: background-color .3s, color .3s, box-shadow .3s;
+}
+.pill.confirmed { background: var(--green-mid); color: #fff; box-shadow: 0 3px 0 var(--green); animation: pop .5s ease; }
+
+.ticket-wrap { margin-bottom: 26px; animation: floaty 6s ease-in-out infinite; }
+.ticket-wrap.confirmed { animation: none; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+.ticket {
+position: relative; background: var(--ticket); border-radius: 18px; border: 2.5px solid var(--gold);
+box-shadow: 0 14px 30px rgba(141,11,23,.22); overflow: hidden;
+}
+.ticket-head {
+position: relative; background: linear-gradient(135deg, #0d4425 0%, var(--green-mid) 100%);
+padding: 42px 12px 24px; display: flex; align-items: center; justify-content: center; gap: 12px; color: #fff; text-align: center;
+}
+.ticket-head .garland { position: absolute; left: 6px; right: 6px; top: 0; height: 40px; }
+.ticket-head::after {
+content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 11px;
+background: radial-gradient(circle at 11px 11px, var(--ticket) 8.5px, transparent 9.5px) repeat-x;
+background-size: 22px 11px;
+}
+.ticket-head svg { width: 32px; height: 42px; flex: 0 0 auto; }
+.th-title strong { display: block; font-family: var(--display); font-size: clamp(20px, 5.4vw, 30px); line-height: 1.05; letter-spacing: .6px; }
+.th-title small { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--gold); letter-spacing: 1.6px; text-transform: uppercase; }
+
+.ticket-body { display: flex; }
+.tb-main { flex: 1 1 auto; min-width: 0; padding: 16px 14px 18px 18px; }
+.thanks { font-size: 13px; line-height: 1.45; color: var(--text-main); margin-bottom: 12px; }
+.thanks b { color: var(--green); font-family: var(--display); font-size: 20px; margin-right: 2px; }
+.t-row { margin-bottom: 11px; }
+.t-row:last-child { margin-bottom: 0; }
+.k { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; color: var(--text-muted); margin-bottom: 2px; }
+.v {
+min-height: 26px; font-size: clamp(16px, 4.2vw, 21px); font-weight: 800; color: var(--text-main);
+overflow-wrap: anywhere; line-height: 1.2; border-bottom: 1.5px dotted var(--border-color); padding-bottom: 2px;
+}
+.v.empty { color: #c3b296; font-weight: 500; font-style: italic; font-size: 14.5px; }
+.v .word { display: inline-block; white-space: nowrap; }
+.v .ch { display: inline-block; white-space: pre; }
+.v .ch.pop { animation: charPop .42s cubic-bezier(.3,1.7,.5,1) both; color: var(--red); }
+@keyframes charPop {
+0% { transform: translateY(-14px) scale(.4) rotate(-14deg); opacity: 0; }
+60% { transform: translateY(2px) scale(1.25) rotate(4deg); opacity: 1; }
+100% { transform: none; opacity: 1; color: inherit; }
+}
+.v.bump { animation: bump .45s ease; }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.12); color: var(--red); } 100% { transform: scale(1); } }
+
+.tb-stub {
+flex: 0 0 35%; border-left: 2.5px dashed var(--gold); padding: 14px 8px 12px;
+display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+background: linear-gradient(180deg, rgba(242,193,78,.12), rgba(193,18,31,.05));
+}
+.num {
+font-size: clamp(40px, 11.5vw, 70px); font-weight: 800; line-height: 1; color: var(--red);
+font-variant-numeric: tabular-nums; letter-spacing: 1px; text-shadow: 0 3px 0 rgba(141,11,23,.18);
+margin: 4px 0 2px;
+}
+.num.empty { color: rgba(193,18,31,.28); text-shadow: none; }
+.num.stamp { animation: stamp .7s cubic-bezier(.2,1.5,.4,1) both; text-shadow: 0 0 22px rgba(255,77,94,.65), 0 3px 0 rgba(141,11,23,.2); }
+@keyframes stamp {
+0% { transform: scale(2.6) rotate(-10deg); opacity: 0; }
+55% { transform: scale(.9) rotate(2deg); opacity: 1; }
+100% { transform: scale(1) rotate(0); }
+}
+.stub-small { font-size: 10.5px; font-weight: 600; color: var(--text-muted); line-height: 1.3; }
+.stub-deco { display: flex; align-items: flex-end; justify-content: center; gap: 4px; margin-top: 8px; }
+.stub-deco .gb { width: 44px; height: 52px; transform-origin: 50% 100%; animation: wave 2.6s ease-in-out infinite; }
+.stub-deco .cane { width: 16px; height: 40px; }
+@keyframes wave { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+/* ---------- Campos ---------- */
+fieldset { border: 0; min-width: 0; }
 .field-block {
 margin-bottom: 22px;
 opacity: 0; transform: translateY(12px);
 animation: fieldIn 0.5s ease forwards;
 }
-.field-block:nth-child(1) { animation-delay: .10s; }
-.field-block:nth-child(2) { animation-delay: .20s; }
-.field-block:nth-child(3) { animation-delay: .30s; }
+.field-block:nth-child(1) { animation-delay: .15s; }
+.field-block:nth-child(2) { animation-delay: .27s; }
+.field-block:nth-child(3) { animation-delay: .39s; }
+@keyframes fieldIn { to { opacity: 1; transform: none; } }
 
-@keyframes fieldIn {
-to { opacity: 1; transform: none; }
-}
-
-label.field-title { font-size: 13.5px; font-weight: 600; color: var(--brand-primary); display: block; margin-bottom: 10px; }
+.label-row { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 8px; min-height: 34px; }
+label.field-title { font-size: 14px; font-weight: 700; color: var(--green); display: block; }
 label.field-title .optional { font-weight: 500; color: var(--text-muted); font-size: 12px; }
+.deco { display: inline-flex; transform-origin: 50% 0; }
+.deco svg { height: 34px; width: auto; display: block; }
+.deco.hop { animation: hop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes hop { 0% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-9px) rotate(-12deg); } 70% { transform: translateY(0) rotate(8deg); } 100% { transform: none; } }
+.deco.swing { animation: swing .9s ease-out; }
+@keyframes swing { 0% { transform: rotate(0); } 20% { transform: rotate(22deg); } 45% { transform: rotate(-16deg); } 70% { transform: rotate(9deg); } 100% { transform: rotate(0); } }
+.deco.wiggle { animation: wiggle .5s ease; }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg) scale(1.1); } 75% { transform: rotate(14deg) scale(1.1); } }
 
+.input-wrap { position: relative; border-radius: var(--radius-md); }
+.input-wrap::after {
+content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 3.5px; border-radius: 3px;
+background: linear-gradient(90deg, var(--red), var(--gold), var(--green-light), var(--gold), var(--red));
+background-size: 200% 100%; transform: scaleX(0); transform-origin: left; opacity: 0; pointer-events: none;
+}
+.input-wrap.typing::after { animation: sweep .65s ease; }
+@keyframes sweep {
+0% { transform: scaleX(0); opacity: 1; background-position: 0 0; }
+55% { transform: scaleX(1); opacity: 1; }
+100% { transform: scaleX(1); opacity: 0; background-position: 100% 0; }
+}
 input[type="text"], input[type="number"], input[type="tel"] {
-font-family: inherit; font-size: 14px; width: 100%; padding: 12px 16px;
-background-color: var(--brand-light); color: var(--text-main);
-border: 1.5px solid var(--border-color); border-radius: var(--radius-md); outline: none;
-transition: border-color .2s, box-shadow .2s, background-color .2s;
+font-family: inherit; font-size: 15px; font-weight: 500; width: 100%; padding: 14px 46px 14px 16px;
+background-color: #fff; color: var(--text-main);
+border: 2px solid var(--border-color); border-radius: var(--radius-md); outline: none;
+transition: border-color .25s, box-shadow .25s, transform .25s, background-color .25s;
+-moz-appearance: textfield; appearance: textfield;
 }
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input::placeholder { color: #b8a98d; }
 input:focus {
-border-color: var(--brand-accent);
-box-shadow: 0 0 0 4px rgba(72, 107, 67, 0.15);
-background-color: #fff;
+border-color: var(--green-mid); background-color: #fcfff9; transform: translateY(-2px);
+box-shadow: 0 0 0 4px rgba(46,154,90,.18), 0 8px 18px rgba(22,91,51,.12);
 }
-input.invalid { border-color: var(--error); animation: shake .35s; }
-
+.input-wrap.valid input { border-color: var(--green-light); }
+input.invalid { border-color: var(--error); animation: shake .38s; }
 @keyframes shake {
-0%,100% { transform: translateX(0); }
-25% { transform: translateX(-5px); }
-75% { transform: translateX(5px); }
+0%, 100% { transform: translateX(0); }
+20% { transform: translateX(-7px); }
+50% { transform: translateX(6px); }
+80% { transform: translateX(-3px); }
 }
+.ok-star {
+position: absolute; right: 13px; top: 50%; width: 24px; height: 24px; pointer-events: none;
+transform: translateY(-50%) scale(0) rotate(-120deg); transition: transform .5s cubic-bezier(.3,1.7,.5,1);
+}
+.input-wrap.valid .ok-star { transform: translateY(-50%) scale(1) rotate(0); }
 
-.field-error { color: var(--error); font-size: 12px; margin-top: 8px; font-weight: 600; display: none; }
+.field-error { color: var(--error); font-size: 12px; margin-top: 8px; font-weight: 700; display: none; }
 .field-error.show { display: block; animation: fadeIn .3s ease; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-/* Botón */
-button.submit-btn {
-width: 100%; padding: 15px; margin-top: 15px; background-color: var(--brand-primary);
-color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 600;
-border: none; border-radius: var(--radius-md); cursor: pointer;
-position: relative; overflow: hidden;
-transition: transform .15s ease, box-shadow .2s, background-color .2s;
+.lights { display: flex; gap: 7px; margin-top: 10px; height: 16px; align-items: flex-start; }
+.lights i {
+width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+background: #d9ceb9; position: relative; transition: background-color .25s, box-shadow .25s;
 }
-button.submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(45,90,39,.25); }
-button.submit-btn:active:not(:disabled) { transform: translateY(0); }
-button.submit-btn:disabled { opacity: .8; cursor: wait; }
+.lights i::before { content: ""; position: absolute; left: 50%; top: -3px; width: 5px; height: 4px; margin-left: -2.5px; background: #8d8576; border-radius: 1px 1px 0 0; }
+.lights i.on { background: var(--c); box-shadow: 0 0 9px 2px var(--c); animation: bulbOn .5s cubic-bezier(.3,1.8,.5,1); }
+@keyframes bulbOn { 0% { transform: scale(.4) translateY(-6px); } 100% { transform: none; } }
+.lights-hint { font-size: 11.5px; color: var(--text-muted); margin-left: 6px; font-weight: 600; align-self: center; }
+
+/* ---------- Botones ---------- */
+button.submit-btn, button.new-btn {
+width: 100%; padding: 16px; margin-top: 10px; color: #ffffff; font-family: inherit; font-size: 15.5px; font-weight: 800;
+letter-spacing: .4px; border: none; border-radius: var(--radius-md); cursor: pointer;
+position: relative; overflow: hidden;
+background: linear-gradient(180deg, #e0273a 0%, var(--red) 55%, var(--red-deep) 100%);
+box-shadow: 0 5px 0 #6c0813, 0 12px 22px rgba(141,11,23,.35);
+transition: transform .15s ease, box-shadow .2s;
+}
+button.new-btn { background: linear-gradient(180deg, var(--green-light), var(--green-mid) 55%, var(--green)); box-shadow: 0 5px 0 #0d3a20, 0 12px 22px rgba(22,91,51,.35); }
+button.submit-btn::before, button.new-btn::before {
+content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg);
+animation: shine 3.2s ease-in-out infinite;
+}
+@keyframes shine { 0%, 55% { left: -80%; } 100% { left: 140%; } }
+button.submit-btn:hover:not(:disabled), button.new-btn:hover { transform: translateY(-2px); }
+button.submit-btn:active:not(:disabled), button.new-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #6c0813, 0 5px 10px rgba(141,11,23,.3); }
+button.submit-btn:disabled { opacity: .85; cursor: wait; }
 button.submit-btn.loading::after {
 content: ""; position: absolute; top: 50%; right: 18px; width: 16px; height: 16px;
 margin-top: -8px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
@@ -126,44 +294,33 @@ border-radius: 50%; animation: spin .8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* Mensaje de éxito + boleto */
+/* ---------- Mensaje de estado ---------- */
 #statusMessage {
-margin-top: 18px; padding: 22px 14px; text-align: center; font-size: 14px; font-weight: 600;
-color: var(--brand-primary); border-radius: var(--radius-md); background-color: var(--brand-light);
-border: 1px solid var(--brand-accent);
-animation: fadeUp .6s ease both;
+margin-top: 20px; padding: 18px 14px; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.45;
+color: var(--green); border-radius: var(--radius-md); background-color: #eef8f0;
+border: 2px dashed var(--green-light); animation: fadeUp .6s ease both;
 }
 #statusMessage .check {
-width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 50%;
-background: var(--green-active); color: #fff; font-size: 30px; line-height: 54px;
-animation: pop .5s ease;
+width: 52px; height: 52px; margin: 0 auto 8px; border-radius: 50%;
+background: var(--green-mid); color: #fff; font-size: 28px; line-height: 52px; animation: pop .5s ease;
 }
-#statusMessage.error { color: var(--error); border-color: var(--error); background: #fff1f3; }
-@keyframes pop {
-0% { transform: scale(.6); }
-60% { transform: scale(1.2); }
-100% { transform: scale(1); }
-}
-@keyframes fadeUp {
-from { opacity: 0; transform: translateY(10px); }
-to { opacity: 1; transform: none; }
-}
-
-#ticketImg {
-display: block; width: 100%; max-width: 520px; height: auto; margin: 18px auto 0;
-border-radius: 12px; box-shadow: 0 10px 25px rgba(45, 90, 39, 0.18);
-animation: fadeUp .7s .15s ease both;
-}
-.ticket-actions { margin-top: 14px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.ticket-actions a, .ticket-actions button {
-font-family: inherit; font-size: 13px; font-weight: 600; padding: 11px 18px; border-radius: var(--radius-md);
-border: 1.5px solid var(--brand-primary); background: #fff; color: var(--brand-primary);
-cursor: pointer; text-decoration: none; transition: transform .15s ease, background-color .2s;
-}
-.ticket-actions a.primary { background: var(--brand-primary); color: #fff; }
-.ticket-actions a:hover, .ticket-actions button:hover { transform: translateY(-2px); }
-.demo-note { margin-top: 12px; font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
+#statusMessage .num-inline { color: var(--red); font-weight: 800; }
+#statusMessage.error { color: var(--error); border-color: var(--error); background: #fff1f4; }
+.demo-note { margin-top: 8px; font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .hidden { display: none !important; }
+
+@media (max-width: 480px) {
+body { padding: 22px 10px 40px; }
+.app-container { padding: 58px 16px 26px; }
+.card-garland { left: 8px; right: 8px; }
+.tb-main { padding: 14px 10px 16px 14px; }
+.tb-stub { flex-basis: 36%; padding: 12px 4px 10px; }
+.header-title svg { width: 28px; height: 36px; }
+.ticket-head svg { width: 24px; height: 32px; }
+.deco svg { height: 30px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
 *, *::before, *::after {
@@ -175,9 +332,60 @@ transition-duration: .01ms !important;
 </head>
 <body>
 
+<!-- Ilustraciones reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-tree" viewBox="0 0 60 80">
+<polygon points="30,0 31.76,4.57 36.66,4.83 32.85,7.93 34.11,12.66 30,10 25.89,12.66 27.15,7.93 23.34,4.83 28.24,4.57" fill="#f2c14e"/>
+<rect x="26" y="66" width="8" height="12" rx="1.5" fill="#7a4a21"/>
+<polygon points="30,10 45,32 15,32" fill="#2e9a5a"/>
+<polygon points="30,22 50,50 10,50" fill="#1f7a45"/>
+<polygon points="30,38 56,67 4,67" fill="#165b33"/>
+<circle cx="30" cy="30" r="2.4" fill="#c1121f"/><circle cx="24" cy="44" r="2.6" fill="#f2c14e"/>
+<circle cx="37" cy="46" r="2.4" fill="#c1121f"/><circle cx="19" cy="60" r="2.6" fill="#c1121f"/>
+<circle cx="31" cy="58" r="2.6" fill="#f2c14e"/><circle cx="43" cy="61" r="2.4" fill="#3fa9ff"/>
+</symbol>
+<symbol id="i-ginger" viewBox="0 0 60 70">
+<g fill="#8a4f1d" stroke="#8a4f1d" stroke-width="5" stroke-linejoin="round">
+<circle cx="30" cy="12" r="9"/><rect x="21" y="20" width="18" height="24" rx="7"/>
+<rect x="6" y="22" width="48" height="9" rx="4.5"/><rect x="19" y="40" width="9" height="22" rx="4.5"/><rect x="32" y="40" width="9" height="22" rx="4.5"/>
+</g>
+<g fill="#d9a066">
+<circle cx="30" cy="12" r="9"/><rect x="21" y="20" width="18" height="24" rx="7"/>
+<rect x="6" y="22" width="48" height="9" rx="4.5"/><rect x="19" y="40" width="9" height="22" rx="4.5"/><rect x="32" y="40" width="9" height="22" rx="4.5"/>
+</g>
+<circle cx="26.5" cy="10" r="1.5" fill="#5b3516"/><circle cx="33.5" cy="10" r="1.5" fill="#5b3516"/>
+<path d="M25 15 Q30 19.5 35 15" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<circle cx="30" cy="28" r="2.2" fill="#c1121f"/><circle cx="30" cy="36" r="2.2" fill="#2e9a5a"/>
+<path d="M11 23.5 v6 M49 23.5 v6 M20 57 h7 M33 57 h7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-bauble" viewBox="0 0 30 46">
+<path d="M15 0 V6" stroke="#c9962b" stroke-width="1.6"/>
+<rect x="11.5" y="5" width="7" height="6" rx="1.5" fill="#f2c14e"/>
+<circle cx="15" cy="29" r="15" fill="#c1121f"/>
+<path d="M2 26 Q15 36 28 26" stroke="#f2c14e" stroke-width="3.2" fill="none"/>
+<ellipse cx="9.5" cy="22" rx="3" ry="5" fill="#fff" opacity=".35" transform="rotate(25 9.5 22)"/>
+</symbol>
+<symbol id="i-cane" viewBox="0 0 30 62">
+<path d="M9 60 V19 a9.5 9.5 0 0 1 19 0" stroke="#ffffff" stroke-width="7.5" fill="none"/>
+<path d="M9 60 V19 a9.5 9.5 0 0 1 19 0" stroke="#c1121f" stroke-width="7.5" fill="none" stroke-dasharray="5 6.5"/>
+</symbol>
+<symbol id="i-star" viewBox="0 0 24 24">
+<polygon points="12,1 15,8.3 23,9 17,14.2 18.9,22 12,17.9 5.1,22 7,14.2 1,9 9,8.3" fill="#f2c14e" stroke="#c9962b" stroke-width="1.3" stroke-linejoin="round"/>
+</symbol>
+</defs>
+</svg>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="confetti" aria-hidden="true"></div>
+
 <div class="app-container">
+<div class="garland card-garland" data-bulbs="22" aria-hidden="true"></div>
+
 <div class="header-title">
+<svg viewBox="0 0 60 80" aria-hidden="true"><use href="#i-tree"/></svg>
 <h2>RIFA VITALIDAD 2026 DE FIN DE AÑO</h2>
+<svg viewBox="0 0 60 80" aria-hidden="true"><use href="#i-tree"/></svg>
 </div>
 
 <div class="progress-wrap">
@@ -185,30 +393,84 @@ transition-duration: .01ms !important;
 <div class="progress-text" id="progressText">0 / 3 completados</div>
 </div>
 
+<!-- Guía del boleto (se llena en vivo) -->
+<div class="caption-row"><span class="pill" id="pill">🎟️ Así va quedando tu boleto</span></div>
+<div class="ticket-wrap" id="ticketWrap">
+<div class="ticket" id="ticket">
+<div class="ticket-head">
+<div class="garland" data-bulbs="16" aria-hidden="true"></div>
+<svg viewBox="0 0 60 80" aria-hidden="true"><use href="#i-tree"/></svg>
+<div class="th-title"><strong>RIFA VITALIDAD 2026</strong><small>de fin de año</small></div>
+<svg viewBox="0 0 60 80" aria-hidden="true"><use href="#i-tree"/></svg>
+</div>
+<div class="ticket-body">
+<div class="tb-main">
+<p class="thanks"><b>¡Gracias!</b> Estás participando en la Rifa Vitalidad 2026 de fin de año.</p>
+<div class="t-row"><span class="k">NOMBRE</span><div class="v empty" id="tNombre">Tu nombre aparecerá aquí</div></div>
+<div class="t-row"><span class="k">TELÉFONO</span><div class="v empty" id="tTel">Tu teléfono aparecerá aquí</div></div>
+<div class="t-row"><span class="k">EDAD</span><div class="v empty" id="tEdad">Opcional</div></div>
+</div>
+<div class="tb-stub">
+<span class="k">TU NÚMERO</span>
+<div class="num empty" id="tNumero">---</div>
+<span class="stub-small">Boleto de<br>participación</span>
+<div class="stub-deco">
+<svg class="cane" viewBox="0 0 30 62" aria-hidden="true"><use href="#i-cane"/></svg>
+<svg class="gb" viewBox="0 0 60 70" aria-hidden="true"><use href="#i-ginger"/></svg>
+<svg class="cane" viewBox="0 0 30 62" style="transform:scaleX(-1)" aria-hidden="true"><use href="#i-cane"/></svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+
 <form id="rifaForm" novalidate>
+<fieldset id="fs">
 
 <div class="field-block">
+<div class="label-row">
 <label class="field-title" for="nombre">Nombre Completo</label>
-<input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Martínez" autocomplete="name" required>
+<span class="deco" id="decoNombre" aria-hidden="true"><svg viewBox="0 0 60 70"><use href="#i-ginger"/></svg></span>
+</div>
+<div class="input-wrap" id="wrapNombre">
+<input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Martínez" autocomplete="name" maxlength="60" required>
+<svg class="ok-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
+</div>
 <div class="field-error" id="err_nombre">Escribe tu nombre completo.</div>
 </div>
 
 <div class="field-block">
+<div class="label-row">
 <label class="field-title" for="telefono">Número Telefónico</label>
-<input type="tel" id="telefono" name="telefono" placeholder="Ej. +593 99 123 4567" autocomplete="tel" required>
+<span class="deco" id="decoTel" aria-hidden="true"><svg viewBox="0 0 30 62"><use href="#i-cane"/></svg></span>
+</div>
+<div class="input-wrap" id="wrapTel">
+<input type="tel" id="telefono" name="telefono" placeholder="Ej. +593 99 123 4567" autocomplete="tel" maxlength="22" inputmode="tel" required>
+<svg class="ok-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
+</div>
+<div class="lights" id="phoneLights" aria-hidden="true"></div>
 <div class="field-error" id="err_telefono">Escribe un número de teléfono válido.</div>
 </div>
 
 <div class="field-block">
+<div class="label-row">
 <label class="field-title" for="edad">Edad <span class="optional">(opcional)</span></label>
+<span class="deco" id="decoEdad" aria-hidden="true"><svg viewBox="0 0 30 46"><use href="#i-bauble"/></svg></span>
+</div>
+<div class="input-wrap" id="wrapEdad">
 <input type="number" id="edad" name="edad" placeholder="Ej. 24" min="1" max="120" inputmode="numeric">
+<svg class="ok-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
+</div>
 <div class="field-error" id="err_edad">La edad debe estar entre 1 y 120.</div>
 </div>
 
+</fieldset>
+
 <button type="submit" class="submit-btn" id="submitBtn">Participar en la rifa</button>
+<button type="button" class="new-btn hidden" id="newBtn">Registrar otra persona</button>
 </form>
 
-<div id="statusMessage" class="hidden"></div>
+<div id="statusMessage" class="hidden" role="status" aria-live="polite"></div>
 </div>
 
 <script>
@@ -220,49 +482,164 @@ transition-duration: .01ms !important;
  */
 const RIFA_SCRIPT_URL = "";
 
-const form = document.getElementById('rifaForm');
-const fields = { nombre: document.getElementById('nombre'), telefono: document.getElementById('telefono'), edad: document.getElementById('edad') };
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(3, '0');
+const BULB_COLORS = ['#ff3b3b', '#ffd23f', '#2ee66b', '#3fa9ff', '#ff8fd0'];
 
-function pad(n) { return String(n).padStart(3, '0'); }
+const form = $('rifaForm'), fs = $('fs');
+const inNombre = $('nombre'), inTel = $('telefono'), inEdad = $('edad');
+const wraps = { nombre: $('wrapNombre'), telefono: $('wrapTel'), edad: $('wrapEdad') };
+let confirmed = false;
+const last = { nombre: '', telefono: '' };
+
+/* ---------- utilidades de animación ---------- */
+function kick(el, cls, ms) {
+if (reduce || !el) return;
+el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+if (ms) setTimeout(() => el.classList.remove(cls), ms);
+}
+
+/* ---------- guirnaldas de bombillos ---------- */
+function buildGarland(el, n) {
+const scallops = 4;
+let h = '<svg class="wire" viewBox="0 0 100 16" preserveAspectRatio="none"><path d="M0 2 Q12.5 14 25 2 Q37.5 14 50 2 Q62.5 14 75 2 Q87.5 14 100 2" fill="none" stroke="#2b3a2e" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>';
+for (let i = 0; i < n; i++) {
+const t = (i + 0.5) / n, s = Math.floor(t * scallops), u = t * scallops - s;
+const y = (2 + 24 * u * (1 - u)) * 1.75;
+h += `<i class="bulb" style="left:${(t * 100).toFixed(2)}%;top:${y.toFixed(1)}px;--c:${BULB_COLORS[i % BULB_COLORS.length]};animation-delay:${((i * 0.37) % 1.8).toFixed(2)}s"></i>`;
+}
+el.innerHTML = h;
+}
+document.querySelectorAll('.garland[data-bulbs]').forEach(g => buildGarland(g, parseInt(g.dataset.bulbs, 10)));
+
+/* ---------- luces del teléfono (una por dígito) ---------- */
+const lightsEl = $('phoneLights');
+for (let i = 0; i < 10; i++) {
+const b = document.createElement('i');
+b.style.setProperty('--c', BULB_COLORS[i % BULB_COLORS.length]);
+lightsEl.appendChild(b);
+}
+const hint = document.createElement('span'); hint.className = 'lights-hint'; hint.textContent = 'Enciende las luces con tus números';
+lightsEl.appendChild(hint);
+function updateLights(count) {
+const bulbs = lightsEl.querySelectorAll('i');
+bulbs.forEach((b, i) => b.classList.toggle('on', i < count));
+hint.textContent = count >= 10 ? '¡Todas encendidas!' : (count ? `${count} de 10 luces` : 'Enciende las luces con tus números');
+}
+
+/* ---------- texto del boleto: letra por letra ---------- */
+function renderChars(el, text, prev, placeholder) {
+el.textContent = '';
+if (!text) { el.classList.add('empty'); el.textContent = placeholder; return; }
+el.classList.remove('empty');
+let common = 0;
+while (common < text.length && common < prev.length && text[common] === prev[common]) common++;
+let idx = 0;
+text.split(/(\s+)/).forEach(tok => {
+if (!tok) return;
+if (/^\s+$/.test(tok)) { el.appendChild(document.createTextNode(' ')); idx += tok.length; return; }
+const w = document.createElement('span'); w.className = 'word';
+for (const c of tok) {
+const s = document.createElement('span');
+s.className = 'ch' + (idx >= common && !reduce ? ' pop' : '');
+s.textContent = c; w.appendChild(s); idx++;
+}
+el.appendChild(w);
+});
+}
+
+/* ---------- edad con conteo animado ---------- */
+let ageShown = 0, ageRaf = 0;
+function setAge(val) {
+const el = $('tEdad');
+cancelAnimationFrame(ageRaf);
+if (val === '') { ageShown = 0; el.classList.add('empty'); el.textContent = 'Opcional'; return; }
+const to = Number(val);
+if (!Number.isFinite(to)) return;
+el.classList.remove('empty');
+const from = ageShown; ageShown = to;
+if (reduce) { el.textContent = `${to} años`; return; }
+const start = performance.now(), dur = 480;
+const step = now => {
+const p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
+el.textContent = `${Math.round(from + (to - from) * e)} años`;
+if (p < 1) ageRaf = requestAnimationFrame(step);
+};
+ageRaf = requestAnimationFrame(step);
+kick(el, 'bump');
+}
+
+/* ---------- validaciones ---------- */
+const isNombreOk = v => v.trim().length >= 3;
+const digitsOf = v => v.replace(/\D/g, '');
+const isTelOk = v => { const d = digitsOf(v).length; return d >= 7 && d <= 15; };
+const isEdadOk = v => v === '' || (Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= 120);
 
 function updateProgress() {
 let done = 0;
-['nombre', 'telefono', 'edad'].forEach(id => { if (fields[id].value.trim()) done++; });
-const total = 3;
-document.getElementById('progressFill').style.width = (done / total * 100) + '%';
-document.getElementById('progressText').innerText = `${done} / ${total} completados`;
+[inNombre, inTel, inEdad].forEach(i => { if (i.value.trim()) done++; });
+$('progressFill').style.width = (done / 3 * 100) + '%';
+$('progressText').innerText = `${done} / 3 completados`;
 }
-Object.values(fields).forEach(i => i.addEventListener('input', () => {
-i.classList.remove('invalid');
-const e = document.getElementById('err_' + i.id); if (e) e.classList.remove('show');
-updateProgress();
-}));
 
-function markInvalid(el, errId) {
-el.classList.remove('invalid');
-void el.offsetWidth; // reinicia la animación
-el.classList.add('invalid');
+function clearError(input) {
+input.classList.remove('invalid');
+const e = $('err_' + input.id); if (e) e.classList.remove('show');
+}
+
+/* ---------- eventos al escribir ---------- */
+inNombre.addEventListener('input', () => {
+clearError(inNombre);
+const v = inNombre.value;
+renderChars($('tNombre'), v.trim() ? v.replace(/\s+/g, ' ').replace(/^\s/, '') : '', last.nombre, 'Tu nombre aparecerá aquí');
+last.nombre = v.trim() ? v.replace(/\s+/g, ' ').replace(/^\s/, '') : '';
+wraps.nombre.classList.toggle('valid', isNombreOk(v));
+kick($('decoNombre'), 'hop', 600); kick(wraps.nombre, 'typing', 700);
+updateProgress();
+});
+
+inTel.addEventListener('input', () => {
+clearError(inTel);
+const clean = inTel.value.replace(/[^\d+\s()-]/g, '');
+if (clean !== inTel.value) inTel.value = clean;
+const v = clean.trim();
+renderChars($('tTel'), v, last.telefono, 'Tu teléfono aparecerá aquí');
+last.telefono = v;
+const d = digitsOf(v).length;
+updateLights(Math.min(d, 10));
+wraps.telefono.classList.toggle('valid', isTelOk(v));
+kick($('decoTel'), 'wiggle', 600); kick(wraps.telefono, 'typing', 700);
+updateProgress();
+});
+
+inEdad.addEventListener('input', () => {
+clearError(inEdad);
+const v = inEdad.value.trim();
+setAge(v);
+wraps.edad.classList.toggle('valid', v !== '' && isEdadOk(v));
+kick($('decoEdad'), 'swing', 1000); kick(wraps.edad, 'typing', 700);
+updateProgress();
+});
+
+function markInvalid(el) {
+el.classList.remove('invalid'); void el.offsetWidth; el.classList.add('invalid');
 setTimeout(() => el.classList.remove('invalid'), 600);
-document.getElementById(errId).classList.add('show');
+$('err_' + el.id).classList.add('show');
+el.focus();
 }
 
 function validate() {
-const nombre = fields.nombre.value.trim();
-const telefono = fields.telefono.value.trim();
-const edadTxt = fields.edad.value.trim();
-const digits = telefono.replace(/\D/g, '');
-if (nombre.split(/\s+/).filter(Boolean).length < 1 || nombre.length < 3) { markInvalid(fields.nombre, 'err_nombre'); fields.nombre.focus(); return null; }
-if (digits.length < 7 || digits.length > 15) { markInvalid(fields.telefono, 'err_telefono'); fields.telefono.focus(); return null; }
-let edad = '';
-if (edadTxt) {
-const n = Number(edadTxt);
-if (!Number.isInteger(n) || n < 1 || n > 120) { markInvalid(fields.edad, 'err_edad'); fields.edad.focus(); return null; }
-edad = String(n);
-}
-return { nombre, telefono, edad };
+const nombre = inNombre.value.trim().replace(/\s+/g, ' ');
+const telefono = inTel.value.trim();
+const edadTxt = inEdad.value.trim();
+if (!isNombreOk(nombre)) { markInvalid(inNombre); return null; }
+if (!isTelOk(telefono)) { markInvalid(inTel); return null; }
+if (!isEdadOk(edadTxt)) { markInvalid(inEdad); return null; }
+return { nombre, telefono, edad: edadTxt ? String(Number(edadTxt)) : '' };
 }
 
-/* Obtiene el número de boleto: Apps Script (único) o contador local (prueba). */
+/* ---------- número de boleto ---------- */
 async function getTicketNumber(data) {
 if (RIFA_SCRIPT_URL) {
 const res = await fetch(RIFA_SCRIPT_URL, {
@@ -281,130 +658,93 @@ try { localStorage.setItem('rifa_demo_counter', String(n)); } catch (e) {}
 return { numero: n, demo: true };
 }
 
-function roundRect(ctx, x, y, w, h, r) {
-ctx.beginPath();
-ctx.moveTo(x + r, y);
-ctx.arcTo(x + w, y, x + w, y + h, r);
-ctx.arcTo(x + w, y + h, x, y + h, r);
-ctx.arcTo(x, y + h, x, y, r);
-ctx.arcTo(x, y, x + w, y, r);
-ctx.closePath();
+/* ---------- número rojo: efecto ruleta + sello ---------- */
+function rollNumber(el, final) {
+el.classList.remove('empty', 'stamp');
+if (reduce) { el.textContent = pad(final); return; }
+let n = 0;
+const iv = setInterval(() => {
+n++;
+el.textContent = String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+if (n >= 14) {
+clearInterval(iv);
+el.textContent = pad(final);
+void el.offsetWidth; el.classList.add('stamp');
+burst();
+}
+}, 60);
 }
 
-function fitText(ctx, text, maxW, size, weight) {
-let s = size;
-do { ctx.font = `${weight} ${s}px "Plus Jakarta Sans", system-ui, sans-serif`; s -= 2; }
-while (ctx.measureText(text).width > maxW && s > 16);
-return text;
+function burst() {
+if (reduce) return;
+const layer = $('confetti');
+const colors = ['#c1121f', '#f2c14e', '#2ee66b', '#ffffff', '#3fa9ff'];
+const r = $('tNumero').getBoundingClientRect();
+const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+for (let i = 0; i < 64; i++) {
+const p = document.createElement('i');
+p.style.cssText = `left:${cx}px;top:${cy}px;background:${colors[i % colors.length]};width:${6 + Math.random() * 6}px;height:${8 + Math.random() * 8}px`;
+layer.appendChild(p);
+const ang = Math.random() * Math.PI * 2, v = 90 + Math.random() * 230;
+const dx = Math.cos(ang) * v, dy = Math.sin(ang) * v - 110;
+const a = p.animate(
+[{ transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+{ transform: `translate(${dx}px,${dy + 320}px) rotate(${Math.random() * 760}deg)`, opacity: 0 }],
+{ duration: 1400 + Math.random() * 900, easing: 'cubic-bezier(.2,.7,.4,1)' });
+a.onfinish = () => p.remove();
+}
 }
 
-/* Dibuja el boleto como imagen (PNG) */
-async function drawTicket(data, numero) {
-try { await Promise.all([document.fonts.load('800 40px "Plus Jakarta Sans"'), document.fonts.load('500 20px "Plus Jakarta Sans"')]); } catch (e) {}
-const W = 1040, H = 620;
-const c = document.createElement('canvas'); c.width = W; c.height = H;
-const ctx = c.getContext('2d');
-const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
-
-// fondo
-const bg = ctx.createLinearGradient(0, 0, W, H);
-bg.addColorStop(0, '#f4f7f4'); bg.addColorStop(1, '#e2ebe2');
-ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-// cuerpo del boleto
-ctx.save();
-ctx.shadowColor = 'rgba(45,90,39,.25)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10;
-roundRect(ctx, 40, 40, W - 80, H - 80, 26); ctx.fillStyle = '#ffffff'; ctx.fill();
-ctx.restore();
-ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(45,90,39,.25)';
-roundRect(ctx, 40, 40, W - 80, H - 80, 26); ctx.stroke();
-
-// banda superior verde
-ctx.save();
-roundRect(ctx, 40, 40, W - 80, H - 80, 26); ctx.clip();
-const band = ctx.createLinearGradient(40, 0, W - 40, 0);
-band.addColorStop(0, '#2d5a27'); band.addColorStop(1, '#486b43');
-ctx.fillStyle = band; ctx.fillRect(40, 40, W - 80, 118);
-ctx.restore();
-
-ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
-ctx.font = `800 40px ${FONT}`; ctx.fillText('RIFA VITALIDAD 2026', W / 2, 105);
-ctx.font = `500 22px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fillText('de fin de año', W / 2, 138);
-
-// división punteada vertical (talón)
-const divX = 700;
-ctx.setLineDash([10, 10]); ctx.strokeStyle = '#c9d6c7'; ctx.lineWidth = 2;
-ctx.beginPath(); ctx.moveTo(divX, 158); ctx.lineTo(divX, H - 40); ctx.stroke(); ctx.setLineDash([]);
-// muescas
-ctx.fillStyle = '#e8efe7';
-ctx.beginPath(); ctx.arc(divX, 158, 14, 0, Math.PI); ctx.fill();
-ctx.beginPath(); ctx.arc(divX, H - 40, 14, Math.PI, 2 * Math.PI); ctx.fill();
-
-// lado izquierdo: mensaje y datos
-ctx.textAlign = 'left';
-ctx.fillStyle = '#2d5a27'; ctx.font = `700 30px ${FONT}`;
-ctx.fillText('¡Gracias!', 80, 220);
-ctx.fillStyle = '#1f2937'; ctx.font = `500 21px ${FONT}`;
-ctx.fillText('Estás participando en la rifa', 80, 254);
-ctx.fillText('Vitalidad 2026 de fin de año.', 80, 282);
-
-const maxW = divX - 80 - 30;
-const rows = [['NOMBRE', data.nombre], ['TELÉFONO', data.telefono]];
-if (data.edad) rows.push(['EDAD', data.edad + ' años']);
-let y = 340;
-rows.forEach(([k, v]) => {
-ctx.fillStyle = '#6b7280'; ctx.font = `600 15px ${FONT}`; ctx.fillText(k, 80, y);
-fitText(ctx, v, maxW, 28, 700); ctx.fillStyle = '#1f2937'; ctx.fillText(v, 80, y + 34);
-y += 86;
-});
-
-// lado derecho: número en rojo
-ctx.textAlign = 'center';
-const cx = divX + (W - 40 - divX) / 2;
-ctx.fillStyle = '#6b7280'; ctx.font = `700 17px ${FONT}`; ctx.fillText('TU NÚMERO', cx, 265);
-ctx.fillStyle = '#d90429';
-const num = pad(numero);
-ctx.font = `800 ${num.length > 3 ? 78 : 96}px ${FONT}`;
-ctx.fillText(num, cx, 372);
-ctx.fillStyle = '#6b7280'; ctx.font = `500 15px ${FONT}`;
-ctx.fillText('Guarda esta imagen', cx, 430);
-ctx.fillText('como comprobante', cx, 452);
-
-// borde punteado rojo alrededor del número
-ctx.setLineDash([8, 8]); ctx.strokeStyle = 'rgba(217,4,41,.55)'; ctx.lineWidth = 2.5;
-roundRect(ctx, divX + 28, 225, W - 40 - divX - 56, 250, 18); ctx.stroke(); ctx.setLineDash([]);
-
-return c;
+/* ---------- confirmar / reiniciar ---------- */
+function confirmTicket(numero, demo) {
+confirmed = true;
+fs.disabled = true;
+$('submitBtn').classList.add('hidden');
+$('newBtn').classList.remove('hidden');
+const pill = $('pill'); pill.classList.add('confirmed'); pill.textContent = '✓ ¡Boleto confirmado!';
+$('ticketWrap').classList.add('confirmed');
+rollNumber($('tNumero'), numero);
+const status = $('statusMessage');
+status.classList.remove('error');
+status.innerHTML =
+'<div class="check">✓</div>¡Muchas gracias! Ya estás participando en la Rifa Vitalidad 2026 de fin de año.<br>' +
+`Tu número es el <span class="num-inline">${pad(numero)}</span>.` +
+(demo ? '<div class="demo-note">Modo prueba: el número se cuenta solo en este navegador.</div>' : '');
+status.classList.remove('hidden');
+$('ticket').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
 }
+
+function resetAll() {
+confirmed = false;
+form.reset(); fs.disabled = false;
+Object.values(wraps).forEach(w => w.classList.remove('valid'));
+document.querySelectorAll('.field-error.show').forEach(el => el.classList.remove('show'));
+last.nombre = ''; last.telefono = '';
+renderChars($('tNombre'), '', '', 'Tu nombre aparecerá aquí');
+renderChars($('tTel'), '', '', 'Tu teléfono aparecerá aquí');
+setAge(''); updateLights(0); updateProgress();
+const num = $('tNumero'); num.classList.remove('stamp'); num.classList.add('empty'); num.textContent = '---';
+const pill = $('pill'); pill.classList.remove('confirmed'); pill.textContent = '🎟️ Así va quedando tu boleto';
+$('ticketWrap').classList.remove('confirmed');
+$('statusMessage').classList.add('hidden');
+$('submitBtn').classList.remove('hidden'); $('newBtn').classList.add('hidden');
+inNombre.focus({ preventScroll: true });
+}
+$('newBtn').addEventListener('click', resetAll);
 
 form.addEventListener('submit', async function (e) {
 e.preventDefault();
+if (confirmed) return;
 const data = validate();
 if (!data) return;
 
-const btn = document.getElementById('submitBtn');
-const status = document.getElementById('statusMessage');
+const btn = $('submitBtn'), status = $('statusMessage');
 btn.disabled = true; btn.classList.add('loading'); btn.innerText = 'Registrando tu boleto...';
-status.classList.add('hidden');
-status.classList.remove('error');
+status.classList.add('hidden'); status.classList.remove('error');
 
 try {
 const { numero, demo } = await getTicketNumber(data);
-const canvas = await drawTicket(data, numero);
-const url = canvas.toDataURL('image/png');
-const fname = `Boleto-Rifa-Vitalidad-2026-${pad(numero)}.png`;
-
-status.innerHTML =
-'<div class="check">✓</div>¡Muchas gracias! Estás participando en la Rifa Vitalidad 2026 de fin de año.' +
-`<img id="ticketImg" alt="Boleto número ${pad(numero)}" src="${url}">` +
-'<div class="ticket-actions"><a class="primary" id="dlBtn" download="' + fname + '" href="' + url + '">Descargar boleto</a></div>' +
-(demo ? '<div class="demo-note">Modo prueba: el número se cuenta solo en este navegador.</div>' : '');
-status.classList.remove('hidden');
-
-form.reset();
-document.querySelectorAll('.field-error.show').forEach(el => el.classList.remove('show'));
-updateProgress();
-status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+confirmTicket(numero, demo);
 } catch (err) {
 status.classList.add('error');
 status.innerHTML = 'No se pudo registrar tu participación. Revisa tu conexión e inténtalo de nuevo.';
@@ -413,6 +753,30 @@ status.classList.remove('hidden');
 btn.disabled = false; btn.classList.remove('loading'); btn.innerText = 'Participar en la rifa';
 }
 });
+
+/* ---------- nieve de fondo ---------- */
+(function snow() {
+const cv = $('snow');
+if (!cv || reduce) return;
+const ctx = cv.getContext('2d');
+let W = 0, H = 0;
+function size() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+size(); window.addEventListener('resize', size);
+const N = Math.min(90, Math.max(30, Math.floor(window.innerWidth / 12)));
+const flakes = [];
+for (let i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.6 + 0.8, s: Math.random() * 0.9 + 0.35, p: Math.random() * 6.28, d: Math.random() * 0.02 + 0.006 });
+function tick() {
+ctx.clearRect(0, 0, W, H);
+ctx.fillStyle = 'rgba(255,255,255,.88)';
+for (const f of flakes) {
+f.p += f.d; f.y += f.s; f.x += Math.sin(f.p) * 0.55;
+if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+}
+requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
 
 updateProgress();
 </script>
