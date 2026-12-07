@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rifa Vitalidad 2026 de fin de año</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-gradient-start: #f4f7f4;
+--bg-gradient-end: #e2ebe2;
+--card-bg: #ffffff;
+--brand-primary: #2d5a27;
+--brand-accent: #486b43;
+--brand-light: #f0f5ef;
+--green-active: #22c55e;
+--text-main: #1f2937;
+--text-muted: #6b7280;
+--border-color: #d1d5db;
+--error: #e11d48;
+--ticket-red: #d90429;
+--radius-lg: 16px;
+--radius-md: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+background-attachment: fixed;
+color: var(--text-main);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: flex-start;
+padding: 30px 15px;
+}
+
+.app-container {
+width: 100%;
+max-width: 600px;
+background: var(--card-bg);
+border-radius: var(--radius-lg);
+padding: 35px 30px;
+box-shadow: 0 10px 25px rgba(45, 90, 39, 0.08);
+border: 1px solid rgba(45, 90, 39, 0.1);
+animation: cardIn 0.7s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes cardIn {
+from { opacity: 0; transform: translateY(24px) scale(.98); }
+to { opacity: 1; transform: none; }
+}
+
+.header-title { text-align: center; margin-bottom: 22px; }
+.header-title h2 { color: var(--brand-primary); font-size: 22px; font-weight: 700; line-height: 1.3; }
+
+/* Barra de progreso */
+.progress-wrap { margin-bottom: 26px; }
+.progress-bar {
+height: 6px; width: 100%; background: var(--brand-light);
+border-radius: 999px; overflow: hidden;
+}
+.progress-fill {
+height: 100%; width: 0%; border-radius: 999px;
+background: linear-gradient(90deg, var(--brand-accent), var(--green-active));
+transition: width 0.5s ease;
+}
+.progress-text { font-size: 12px; color: var(--text-muted); text-align: right; margin-top: 6px; }
+
+.field-block {
+margin-bottom: 22px;
+opacity: 0; transform: translateY(12px);
+animation: fieldIn 0.5s ease forwards;
+}
+.field-block:nth-child(1) { animation-delay: .10s; }
+.field-block:nth-child(2) { animation-delay: .20s; }
+.field-block:nth-child(3) { animation-delay: .30s; }
+
+@keyframes fieldIn {
+to { opacity: 1; transform: none; }
+}
+
+label.field-title { font-size: 13.5px; font-weight: 600; color: var(--brand-primary); display: block; margin-bottom: 10px; }
+label.field-title .optional { font-weight: 500; color: var(--text-muted); font-size: 12px; }
+
+input[type="text"], input[type="number"], input[type="tel"] {
+font-family: inherit; font-size: 14px; width: 100%; padding: 12px 16px;
+background-color: var(--brand-light); color: var(--text-main);
+border: 1.5px solid var(--border-color); border-radius: var(--radius-md); outline: none;
+transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+input:focus {
+border-color: var(--brand-accent);
+box-shadow: 0 0 0 4px rgba(72, 107, 67, 0.15);
+background-color: #fff;
+}
+input.invalid { border-color: var(--error); animation: shake .35s; }
+
+@keyframes shake {
+0%,100% { transform: translateX(0); }
+25% { transform: translateX(-5px); }
+75% { transform: translateX(5px); }
+}
+
+.field-error { color: var(--error); font-size: 12px; margin-top: 8px; font-weight: 600; display: none; }
+.field-error.show { display: block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Botón */
+button.submit-btn {
+width: 100%; padding: 15px; margin-top: 15px; background-color: var(--brand-primary);
+color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 600;
+border: none; border-radius: var(--radius-md); cursor: pointer;
+position: relative; overflow: hidden;
+transition: transform .15s ease, box-shadow .2s, background-color .2s;
+}
+button.submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(45,90,39,.25); }
+button.submit-btn:active:not(:disabled) { transform: translateY(0); }
+button.submit-btn:disabled { opacity: .8; cursor: wait; }
+button.submit-btn.loading::after {
+content: ""; position: absolute; top: 50%; right: 18px; width: 16px; height: 16px;
+margin-top: -8px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
+border-radius: 50%; animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Mensaje de éxito + boleto */
+#statusMessage {
+margin-top: 18px; padding: 22px 14px; text-align: center; font-size: 14px; font-weight: 600;
+color: var(--brand-primary); border-radius: var(--radius-md); background-color: var(--brand-light);
+border: 1px solid var(--brand-accent);
+animation: fadeUp .6s ease both;
+}
+#statusMessage .check {
+width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 50%;
+background: var(--green-active); color: #fff; font-size: 30px; line-height: 54px;
+animation: pop .5s ease;
+}
+#statusMessage.error { color: var(--error); border-color: var(--error); background: #fff1f3; }
+@keyframes pop {
+0% { transform: scale(.6); }
+60% { transform: scale(1.2); }
+100% { transform: scale(1); }
+}
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: none; }
+}
+
+#ticketImg {
+display: block; width: 100%; max-width: 520px; height: auto; margin: 18px auto 0;
+border-radius: 12px; box-shadow: 0 10px 25px rgba(45, 90, 39, 0.18);
+animation: fadeUp .7s .15s ease both;
+}
+.ticket-actions { margin-top: 14px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ticket-actions a, .ticket-actions button {
+font-family: inherit; font-size: 13px; font-weight: 600; padding: 11px 18px; border-radius: var(--radius-md);
+border: 1.5px solid var(--brand-primary); background: #fff; color: var(--brand-primary);
+cursor: pointer; text-decoration: none; transition: transform .15s ease, background-color .2s;
+}
+.ticket-actions a.primary { background: var(--brand-primary); color: #fff; }
+.ticket-actions a:hover, .ticket-actions button:hover { transform: translateY(-2px); }
+.demo-note { margin-top: 12px; font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
+.hidden { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+transition-duration: .01ms !important;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+<div class="header-title">
+<h2>RIFA VITALIDAD 2026 DE FIN DE AÑO</h2>
+</div>
+
+<div class="progress-wrap">
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-text" id="progressText">0 / 3 completados</div>
+</div>
+
+<form id="rifaForm" novalidate>
+
+<div class="field-block">
+<label class="field-title" for="nombre">Nombre Completo</label>
+<input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Martínez" autocomplete="name" required>
+<div class="field-error" id="err_nombre">Escribe tu nombre completo.</div>
+</div>
+
+<div class="field-block">
+<label class="field-title" for="telefono">Número Telefónico</label>
+<input type="tel" id="telefono" name="telefono" placeholder="Ej. +593 99 123 4567" autocomplete="tel" required>
+<div class="field-error" id="err_telefono">Escribe un número de teléfono válido.</div>
+</div>
+
+<div class="field-block">
+<label class="field-title" for="edad">Edad <span class="optional">(opcional)</span></label>
+<input type="number" id="edad" name="edad" placeholder="Ej. 24" min="1" max="120" inputmode="numeric">
+<div class="field-error" id="err_edad">La edad debe estar entre 1 y 120.</div>
+</div>
+
+<button type="submit" class="submit-btn" id="submitBtn">Participar en la rifa</button>
+</form>
+
+<div id="statusMessage" class="hidden"></div>
+</div>
+
+<script>
+/*
+ * Para que los números de boleto (001, 002, 003...) sean únicos entre todos los
+ * dispositivos, pega aquí la URL de tu Apps Script de la rifa (ver rifa-apps-script.gs).
+ * Si se deja vacía, la página funciona en MODO PRUEBA con un contador local
+ * que solo cuenta en este navegador.
+ */
+const RIFA_SCRIPT_URL = "";
+
+const form = document.getElementById('rifaForm');
+const fields = { nombre: document.getElementById('nombre'), telefono: document.getElementById('telefono'), edad: document.getElementById('edad') };
+
+function pad(n) { return String(n).padStart(3, '0'); }
+
+function updateProgress() {
+let done = 0;
+['nombre', 'telefono', 'edad'].forEach(id => { if (fields[id].value.trim()) done++; });
+const total = 3;
+document.getElementById('progressFill').style.width = (done / total * 100) + '%';
+document.getElementById('progressText').innerText = `${done} / ${total} completados`;
+}
+Object.values(fields).forEach(i => i.addEventListener('input', () => {
+i.classList.remove('invalid');
+const e = document.getElementById('err_' + i.id); if (e) e.classList.remove('show');
+updateProgress();
+}));
+
+function markInvalid(el, errId) {
+el.classList.remove('invalid');
+void el.offsetWidth; // reinicia la animación
+el.classList.add('invalid');
+setTimeout(() => el.classList.remove('invalid'), 600);
+document.getElementById(errId).classList.add('show');
+}
+
+function validate() {
+const nombre = fields.nombre.value.trim();
+const telefono = fields.telefono.value.trim();
+const edadTxt = fields.edad.value.trim();
+const digits = telefono.replace(/\D/g, '');
+if (nombre.split(/\s+/).filter(Boolean).length < 1 || nombre.length < 3) { markInvalid(fields.nombre, 'err_nombre'); fields.nombre.focus(); return null; }
+if (digits.length < 7 || digits.length > 15) { markInvalid(fields.telefono, 'err_telefono'); fields.telefono.focus(); return null; }
+let edad = '';
+if (edadTxt) {
+const n = Number(edadTxt);
+if (!Number.isInteger(n) || n < 1 || n > 120) { markInvalid(fields.edad, 'err_edad'); fields.edad.focus(); return null; }
+edad = String(n);
+}
+return { nombre, telefono, edad };
+}
+
+/* Obtiene el número de boleto: Apps Script (único) o contador local (prueba). */
+async function getTicketNumber(data) {
+if (RIFA_SCRIPT_URL) {
+const res = await fetch(RIFA_SCRIPT_URL, {
+method: 'POST',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify(data)
+});
+const json = await res.json();
+if (!json.ok) throw new Error(json.error || 'No se pudo asignar el número');
+return { numero: json.numero, demo: false };
+}
+let n = 0;
+try { n = parseInt(localStorage.getItem('rifa_demo_counter') || '0', 10) || 0; } catch (e) {}
+n += 1;
+try { localStorage.setItem('rifa_demo_counter', String(n)); } catch (e) {}
+return { numero: n, demo: true };
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+ctx.beginPath();
+ctx.moveTo(x + r, y);
+ctx.arcTo(x + w, y, x + w, y + h, r);
+ctx.arcTo(x + w, y + h, x, y + h, r);
+ctx.arcTo(x, y + h, x, y, r);
+ctx.arcTo(x, y, x + w, y, r);
+ctx.closePath();
+}
+
+function fitText(ctx, text, maxW, size, weight) {
+let s = size;
+do { ctx.font = `${weight} ${s}px "Plus Jakarta Sans", system-ui, sans-serif`; s -= 2; }
+while (ctx.measureText(text).width > maxW && s > 16);
+return text;
+}
+
+/* Dibuja el boleto como imagen (PNG) */
+async function drawTicket(data, numero) {
+try { await Promise.all([document.fonts.load('800 40px "Plus Jakarta Sans"'), document.fonts.load('500 20px "Plus Jakarta Sans"')]); } catch (e) {}
+const W = 1040, H = 620;
+const c = document.createElement('canvas'); c.width = W; c.height = H;
+const ctx = c.getContext('2d');
+const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
+
+// fondo
+const bg = ctx.createLinearGradient(0, 0, W, H);
+bg.addColorStop(0, '#f4f7f4'); bg.addColorStop(1, '#e2ebe2');
+ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+// cuerpo del boleto
+ctx.save();
+ctx.shadowColor = 'rgba(45,90,39,.25)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10;
+roundRect(ctx, 40, 40, W - 80, H - 80, 26); ctx.fillStyle = '#ffffff'; ctx.fill();
+ctx.restore();
+ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(45,90,39,.25)';
+roundRect(ctx, 40, 40, W - 80, H - 80, 26); ctx.stroke();
+
+// banda superior verde
+ctx.save();
+roundRect(ctx, 40, 40, W - 80, H - 80, 26); ctx.clip();
+const band = ctx.createLinearGradient(40, 0, W - 40, 0);
+band.addColorStop(0, '#2d5a27'); band.addColorStop(1, '#486b43');
+ctx.fillStyle = band; ctx.fillRect(40, 40, W - 80, 118);
+ctx.restore();
+
+ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
+ctx.font = `800 40px ${FONT}`; ctx.fillText('RIFA VITALIDAD 2026', W / 2, 105);
+ctx.font = `500 22px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fillText('de fin de año', W / 2, 138);
+
+// división punteada vertical (talón)
+const divX = 700;
+ctx.setLineDash([10, 10]); ctx.strokeStyle = '#c9d6c7'; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(divX, 158); ctx.lineTo(divX, H - 40); ctx.stroke(); ctx.setLineDash([]);
+// muescas
+ctx.fillStyle = '#e8efe7';
+ctx.beginPath(); ctx.arc(divX, 158, 14, 0, Math.PI); ctx.fill();
+ctx.beginPath(); ctx.arc(divX, H - 40, 14, Math.PI, 2 * Math.PI); ctx.fill();
+
+// lado izquierdo: mensaje y datos
+ctx.textAlign = 'left';
+ctx.fillStyle = '#2d5a27'; ctx.font = `700 30px ${FONT}`;
+ctx.fillText('¡Gracias!', 80, 220);
+ctx.fillStyle = '#1f2937'; ctx.font = `500 21px ${FONT}`;
+ctx.fillText('Estás participando en la rifa', 80, 254);
+ctx.fillText('Vitalidad 2026 de fin de año.', 80, 282);
+
+const maxW = divX - 80 - 30;
+const rows = [['NOMBRE', data.nombre], ['TELÉFONO', data.telefono]];
+if (data.edad) rows.push(['EDAD', data.edad + ' años']);
+let y = 340;
+rows.forEach(([k, v]) => {
+ctx.fillStyle = '#6b7280'; ctx.font = `600 15px ${FONT}`; ctx.fillText(k, 80, y);
+fitText(ctx, v, maxW, 28, 700); ctx.fillStyle = '#1f2937'; ctx.fillText(v, 80, y + 34);
+y += 86;
+});
+
+// lado derecho: número en rojo
+ctx.textAlign = 'center';
+const cx = divX + (W - 40 - divX) / 2;
+ctx.fillStyle = '#6b7280'; ctx.font = `700 17px ${FONT}`; ctx.fillText('TU NÚMERO', cx, 265);
+ctx.fillStyle = '#d90429';
+const num = pad(numero);
+ctx.font = `800 ${num.length > 3 ? 78 : 96}px ${FONT}`;
+ctx.fillText(num, cx, 372);
+ctx.fillStyle = '#6b7280'; ctx.font = `500 15px ${FONT}`;
+ctx.fillText('Guarda esta imagen', cx, 430);
+ctx.fillText('como comprobante', cx, 452);
+
+// borde punteado rojo alrededor del número
+ctx.setLineDash([8, 8]); ctx.strokeStyle = 'rgba(217,4,41,.55)'; ctx.lineWidth = 2.5;
+roundRect(ctx, divX + 28, 225, W - 40 - divX - 56, 250, 18); ctx.stroke(); ctx.setLineDash([]);
+
+return c;
+}
+
+form.addEventListener('submit', async function (e) {
+e.preventDefault();
+const data = validate();
+if (!data) return;
+
+const btn = document.getElementById('submitBtn');
+const status = document.getElementById('statusMessage');
+btn.disabled = true; btn.classList.add('loading'); btn.innerText = 'Registrando tu boleto...';
+status.classList.add('hidden');
+status.classList.remove('error');
+
+try {
+const { numero, demo } = await getTicketNumber(data);
+const canvas = await drawTicket(data, numero);
+const url = canvas.toDataURL('image/png');
+const fname = `Boleto-Rifa-Vitalidad-2026-${pad(numero)}.png`;
+
+status.innerHTML =
+'<div class="check">✓</div>¡Muchas gracias! Estás participando en la Rifa Vitalidad 2026 de fin de año.' +
+`<img id="ticketImg" alt="Boleto número ${pad(numero)}" src="${url}">` +
+'<div class="ticket-actions"><a class="primary" id="dlBtn" download="' + fname + '" href="' + url + '">Descargar boleto</a></div>' +
+(demo ? '<div class="demo-note">Modo prueba: el número se cuenta solo en este navegador.</div>' : '');
+status.classList.remove('hidden');
+
+form.reset();
+document.querySelectorAll('.field-error.show').forEach(el => el.classList.remove('show'));
+updateProgress();
+status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+} catch (err) {
+status.classList.add('error');
+status.innerHTML = 'No se pudo registrar tu participación. Revisa tu conexión e inténtalo de nuevo.';
+status.classList.remove('hidden');
+} finally {
+btn.disabled = false; btn.classList.remove('loading'); btn.innerText = 'Participar en la rifa';
+}
+});
+
+updateProgress();
+</script>
+
+</body>
+</html>
