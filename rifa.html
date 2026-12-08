@@ -211,12 +211,6 @@ animation: bgPop .5s cubic-bezier(.3,1.5,.5,1) both;
 @keyframes bgPop { 0% { transform: scale(.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 #successPanel h3 { font-family: var(--display); font-size: clamp(24px, 6vw, 32px); color: var(--green); margin-bottom: 8px; }
 #successPanel p { font-size: 15px; line-height: 1.5; color: var(--text-main); font-weight: 500; max-width: 380px; margin: 0 auto; }
-.again-btn {
-margin-top: 24px; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--green);
-background: transparent; border: 1.5px solid var(--green-light); border-radius: var(--radius-md); padding: 11px 20px; cursor: pointer;
-transition: background-color .2s, transform .15s;
-}
-.again-btn:hover { background: #eef5f0; transform: translateY(-2px); }
 .success-trees { display: flex; justify-content: center; gap: 10px; margin-top: 20px; opacity: .9; }
 .success-trees svg { width: 30px; height: 38px; }
 
@@ -299,7 +293,7 @@ transition-duration: .01ms !important;
 <div id="formArea">
 <div class="progress-wrap">
 <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-<div class="progress-text" id="progressText">0 / 3 completados</div>
+<div class="progress-text" id="progressText">0 / 4 completados</div>
 </div>
 
 <form id="rifaForm" novalidate>
@@ -343,6 +337,17 @@ transition-duration: .01ms !important;
 <div class="field-error" id="err_edad">La edad debe estar entre 1 y 120.</div>
 </div>
 
+<div class="field-block">
+<div class="label-row">
+<label class="field-title" for="direccion">Dirección</label>
+</div>
+<div class="input-wrap" id="wrapDir">
+<input type="text" id="direccion" name="direccion" placeholder="Ej. Av. Principal y Calle 5, Quito" autocomplete="street-address" maxlength="120" required>
+<svg class="ok-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
+</div>
+<div class="field-error" id="err_direccion">Escribe tu dirección.</div>
+</div>
+
 </fieldset>
 
 <button type="submit" class="submit-btn" id="submitBtn">Participar en la rifa</button>
@@ -361,7 +366,6 @@ transition-duration: .01ms !important;
 <svg viewBox="0 0 60 70"><use href="#i-ginger"/></svg>
 <svg viewBox="0 0 60 80"><use href="#i-tree"/></svg>
 </div>
-<button type="button" class="again-btn" id="againBtn">Registrar a otra persona</button>
 </div>
 </div>
 
@@ -375,8 +379,9 @@ const $ = id => document.getElementById(id);
 const BULB_COLORS = ['#f1d58a', '#f6efe0', '#d98c8c', '#9cc7a9'];
 
 const form = $('rifaForm'), fs = $('fs');
-const inNombre = $('nombre'), inTel = $('telefono'), inEdad = $('edad');
-const wraps = { nombre: $('wrapNombre'), telefono: $('wrapTel'), edad: $('wrapEdad') };
+const inNombre = $('nombre'), inTel = $('telefono'), inEdad = $('edad'), inDir = $('direccion');
+const wraps = { nombre: $('wrapNombre'), telefono: $('wrapTel'), edad: $('wrapEdad'), direccion: $('wrapDir') };
+const DONE_KEY = 'rifa_vitalidad_2026_registrado';
 let sending = false;
 let submissionId = '';   // se reutiliza si hay un reintento, así la hoja no duplica la fila
 
@@ -416,13 +421,14 @@ hint.textContent = count >= 10 ? '¡Todas encendidas!' : (count ? (count + ' de 
 const isNombreOk = v => v.trim().length >= 3;
 const digitsOf = v => v.replace(/\D/g, '');
 const isTelOk = v => { const d = digitsOf(v).length; return d >= 7 && d <= 15; };
+const isDirOk = v => v.trim().length >= 5;
 const isEdadOk = v => v === '' || (Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= 120);
 
 function updateProgress() {
 let done = 0;
-[inNombre, inTel, inEdad].forEach(i => { if (i.value.trim()) done++; });
-$('progressFill').style.width = (done / 3 * 100) + '%';
-$('progressText').innerText = done + ' / 3 completados';
+[inNombre, inTel, inEdad, inDir].forEach(i => { if (i.value.trim()) done++; });
+$('progressFill').style.width = (done / 4 * 100) + '%';
+$('progressText').innerText = done + ' / 4 completados';
 }
 function clearError(input) {
 input.classList.remove('invalid');
@@ -446,6 +452,12 @@ wraps.telefono.classList.toggle('valid', isTelOk(clean.trim()));
 kick($('decoTel'), 'wiggle', 600); kick(wraps.telefono, 'typing', 700);
 updateProgress();
 });
+inDir.addEventListener('input', () => {
+clearError(inDir);
+wraps.direccion.classList.toggle('valid', isDirOk(inDir.value));
+kick(wraps.direccion, 'typing', 700);
+updateProgress();
+});
 inEdad.addEventListener('input', () => {
 clearError(inEdad);
 const v = inEdad.value.trim();
@@ -467,7 +479,9 @@ const edadTxt = inEdad.value.trim();
 if (!isNombreOk(nombre)) { markInvalid(inNombre); return null; }
 if (!isTelOk(telefono)) { markInvalid(inTel); return null; }
 if (!isEdadOk(edadTxt)) { markInvalid(inEdad); return null; }
-return { nombre, telefono, edad: edadTxt ? String(Number(edadTxt)) : '' };
+const direccion = inDir.value.trim().replace(/\s+/g, ' ');
+if (!isDirOk(direccion)) { markInvalid(inDir); return null; }
+return { nombre, telefono, edad: edadTxt ? String(Number(edadTxt)) : '', direccion };
 }
 
 /* ---------- envío a la hoja de cálculo ---------- */
@@ -487,14 +501,27 @@ body: JSON.stringify(Object.assign({ id: submissionId, website: $('website').val
 signal: ctrl.signal
 });
 const json = await res.json();
-if (!json.ok) throw new Error(json.error || 'Respuesta no válida');
+if (!json.ok) {
+const msg = json.error === 'telefono_repetido'
+  ? 'Este número de teléfono ya está registrado en la rifa.'
+  : 'No se pudo registrar tu participación. Inténtalo de nuevo.';
+const er = new Error(msg); er.userMsg = msg; throw er;
+}
 return json;
 } finally {
 clearTimeout(timer);
 }
 }
 
+function markDone() {
+try { localStorage.setItem(DONE_KEY, '1'); } catch (e) {}
+}
+function isDone() {
+try { return localStorage.getItem(DONE_KEY) === '1'; } catch (e) { return false; }
+}
+
 function showSuccess() {
+markDone();
 $('formArea').classList.add('hidden');
 $('successPanel').classList.remove('hidden');
 form.reset();
@@ -504,15 +531,16 @@ submissionId = '';
 window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
 }
 
-$('againBtn').addEventListener('click', () => {
-$('successPanel').classList.add('hidden');
-$('formArea').classList.remove('hidden');
-inNombre.focus({ preventScroll: true });
-});
+function showAlreadyDone() {
+$('formArea').classList.add('hidden');
+$('successPanel').classList.remove('hidden');
+$('successPanel').querySelector('h3').textContent = 'Ya participaste';
+$('successPanel').querySelector('p').textContent = 'Este dispositivo ya registró una participación en la Rifa Vitalidad 2026 de fin de año.';
+}
 
 form.addEventListener('submit', async function (e) {
 e.preventDefault();
-if (sending) return;
+if (sending || isDone()) return;
 const data = validate();
 if (!data) return;
 
@@ -526,7 +554,7 @@ try {
 await sendToSheet(data);
 showSuccess();
 } catch (ex) {
-err.textContent = 'No se pudo registrar tu participación. Revisa tu conexión e inténtalo de nuevo.';
+err.textContent = ex.userMsg || 'No se pudo registrar tu participación. Revisa tu conexión e inténtalo de nuevo.';
 err.classList.remove('hidden');
 } finally {
 sending = false;
@@ -558,6 +586,7 @@ requestAnimationFrame(tick);
 requestAnimationFrame(tick);
 })();
 
+if (isDone()) showAlreadyDone();
 updateProgress();
 </script>
 
