@@ -37,7 +37,7 @@ function doPost(e) {
     var edad = (edadNum >= 1 && edadNum <= 120) ? edadNum : '';
     var id = clean_(d.id, 40);
     var soloDigitos = telefono.replace(/[^0-9]/g, '');
-    if (nombre.length < 3 || soloDigitos.length < 7 || direccion.length < 5) {
+    if (nombre.length < 3 || soloDigitos.length < 7) {
       return json_({ ok: false, error: 'Datos incompletos' });
     }
     var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
